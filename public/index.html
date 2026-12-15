@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>North America Outage Map</title>
+
+  <!-- Leaflet map library + marker clustering (free, from CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>North America Outage Map</h1>
+        <p id="updated">Loading live data…</p>
+      </div>
+    </div>
+
+    <form id="search-form" class="search" autocomplete="off">
+      <input id="search-input" type="text" placeholder="Look up a city (e.g. Toronto, Dallas)…" />
+      <button type="submit">Search</button>
+      <ul id="search-results" class="search-results" hidden></ul>
+    </form>
+
+    <div class="actions">
+      <button id="report-btn" class="btn-outline">+ Report outage</button>
+      <button id="refresh-btn" class="btn-icon" title="Refresh now">⟳</button>
+    </div>
+  </header>
+
+  <!-- Dashboard: one card per outage type. Click to filter the map. -->
+  <section id="cards" class="cards"></section>
+
+  <main class="layout">
+    <div id="map"></div>
+
+    <aside class="sidebar">
+      <div id="city-panel" class="city-panel" hidden></div>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="list">Outages</button>
+        <button class="tab" data-tab="services">Banks &amp; Telecoms</button>
+        <button class="tab" data-tab="sources">Data sources</button>
+      </nav>
+      <div id="tab-list" class="tab-body"></div>
+      <div id="tab-services" class="tab-body" hidden></div>
+      <div id="tab-sources" class="tab-body" hidden></div>
+    </aside>
+  </main>
+
+  <!-- Report outage dialog -->
+  <dialog id="report-dialog">
+    <form id="report-form" method="dialog">
+      <h2>Report an outage</h2>
+      <p class="muted">Your report appears on the map for 6 hours. It is saved only on this computer.</p>
+      <label>Type
+        <select name="category" required>
+          <option value="power">Power</option>
+          <option value="internet">Internet</option>
+          <option value="telecom">Phone / mobile / landline</option>
+          <option value="banking">Banking / payments</option>
+        </select>
+      </label>
+      <label>City or address
+        <input name="place" required placeholder="e.g. Hamilton, ON" />
+      </label>
+      <label>What's down?
+        <input name="title" maxlength="80" placeholder="e.g. Rogers mobile no signal" />
+      </label>
+      <label>Details (optional)
+        <textarea name="detail" maxlength="300" rows="3"></textarea>
+      </label>
+      <p id="report-error" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="report-cancel" class="btn-outline">Cancel</button>
+        <button type="submit" id="report-submit">Submit report</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>
