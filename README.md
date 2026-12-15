@@ -2,7 +2,6 @@
 
 A live map of outages across Canada and the US: power, internet, phone, banking and severe weather. It runs on your own computer and uses free data only.
 
-![Outage map screenshot](screenshot.png)
 
 ## Features
 
